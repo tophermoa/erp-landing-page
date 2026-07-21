@@ -1,0 +1,125 @@
+@use "sass:color";
+@use '../../variables' as *; // @import deprecated
+
+.pricing-card {
+  border-radius: 16px;
+  overflow: visible;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .ant-card-body {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &-highlighted {
+    border: 2px solid $color-accent-2;
+    box-shadow: 0 8px 32px rgba($color-accent-2, 0.15);
+
+    &:hover {
+      box-shadow: 0 16px 48px rgba($color-accent-2, 0.2);
+    }
+  }
+
+  &-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: $color-accent-2;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  &-header {
+    margin-bottom: 24px;
+  }
+
+  &-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text;
+    margin-bottom: 4px;
+  }
+
+  &-description {
+    font-size: 13px;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+
+  &-price {
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+
+    &-currency {
+      font-size: 20px;
+      font-weight: 700;
+      color: $color-text;
+    }
+
+    &-amount {
+      font-size: 32px;
+      font-weight: 800;
+      color: $color-text;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    &-period {
+      font-size: 14px;
+      color: $color-text-secondary;
+      margin-left: 2px;
+    }
+  }
+
+  &-features {
+    flex: 1;
+    margin-bottom: 28px;
+  }
+
+  &-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: $color-text;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &-btn {
+    height: 46px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+
+    &-primary {
+      background: $color-accent-2 !important;
+      border-color: $color-accent-2 !important;
+
+      &:hover {
+        background: color.adjust($color-accent-2, $lightness: -8%) !important;
+        border-color: color.adjust($color-accent-2, $lightness: -8%) !important;
+      }
+    }
+  }
+}

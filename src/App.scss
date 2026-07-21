@@ -1,0 +1,19 @@
+@use './variables' as *;
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.app-footer {
+  background: $color-text;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 24px 0;
+  font-size: 14px;
+}
